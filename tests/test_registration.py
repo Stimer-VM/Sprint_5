@@ -1,4 +1,4 @@
-from data import Data
+from data import Urls, UserData
 from generators.data_generator import generate_email
 from locators.locators import Locators
 from selenium.webdriver.support.ui import WebDriverWait
@@ -8,7 +8,7 @@ from selenium.webdriver.support import expected_conditions as EC
 def test_successful_registration(driver):
 
     # Открываем главную страницу
-    driver.get(Data.STELLAR_URL)
+    driver.get(Urls.STELLAR_URL)
 
     # Переходим в личный кабинет
     driver.find_element(
@@ -23,7 +23,7 @@ def test_successful_registration(driver):
     # Заполняем имя
     driver.find_element(
         *Locators.NAME_INPUT
-    ).send_keys(Data.TEST_NAME)
+    ).send_keys(UserData.TEST_NAME)
 
     # Заполняем email
     driver.find_element(
@@ -33,7 +33,7 @@ def test_successful_registration(driver):
     # Заполняем пароль
     driver.find_element(
         *Locators.PASSWORD_INPUT
-    ).send_keys(Data.TEST_PASSWORD)
+    ).send_keys(UserData.TEST_PASSWORD)
 
     # Нажимаем кнопку регистрации
     driver.find_element(
@@ -51,7 +51,7 @@ def test_successful_registration(driver):
 def test_registration_with_short_password(driver):
 
     # Открываем главную страницу
-    driver.get(Data.STELLAR_URL)
+    driver.get(Urls.STELLAR_URL)
 
     # Переходим в личный кабинет
     driver.find_element(
@@ -66,7 +66,7 @@ def test_registration_with_short_password(driver):
     # Заполняем имя
     driver.find_element(
         *Locators.NAME_INPUT
-    ).send_keys(Data.TEST_NAME)
+    ).send_keys(UserData.TEST_NAME)
 
     # Заполняем email
     driver.find_element(

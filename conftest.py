@@ -1,6 +1,6 @@
 import pytest
 from selenium import webdriver
-from data import Data
+from data import Urls, UserData
 from generators.data_generator import generate_email
 from locators.locators import Locators
 from selenium.webdriver.support.ui import WebDriverWait
@@ -10,7 +10,7 @@ from selenium.webdriver.support import expected_conditions as EC
 def driver():
     driver = webdriver.Chrome()
     driver.maximize_window()
-    driver.get(Data.STELLAR_URL)
+    driver.get(Urls.STELLAR_URL)
     
     yield driver
 
@@ -20,7 +20,7 @@ def driver():
 def register_user(driver):
 
     email = generate_email()
-    password = Data.TEST_PASSWORD
+    password = UserData.TEST_PASSWORD
 
     # Переходим в личный кабинет
     driver.find_element(*Locators.PERSONAL_ACCOUNT_BUTTON).click()
@@ -29,7 +29,7 @@ def register_user(driver):
     driver.find_element(*Locators.REGISTER_LINK).click()
 
     # Заполняем форму
-    driver.find_element(*Locators.NAME_INPUT).send_keys(Data.TEST_NAME)
+    driver.find_element(*Locators.NAME_INPUT).send_keys(UserData.TEST_NAME)
     driver.find_element(*Locators.EMAIL_INPUT).send_keys(email)
     driver.find_element(*Locators.PASSWORD_INPUT).send_keys(password)
 
